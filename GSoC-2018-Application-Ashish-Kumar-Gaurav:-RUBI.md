@@ -22,7 +22,7 @@ I'm proficient in C and Python. I was introduced to Object Oriented Programming 
 
 ## Contributions to Sympy
 
-I started contributing to SymPy in early November 2017 by solving Easy-to-Fix bugs. After that in Decmber I implemented ordinal arithmetics. I learned a lot through this implementation. here is a list of all my contributions so far in chronological order:
+I started contributing to SymPy in early November 2017 by solving Easy-to-Fix bugs. After that in Decmber I implemented ordinal arithmetics. I learned a lot through this implementation. Here is a list of all my contributions so far in chronological order:
 
 
 * (**Merged**) `added is_number property for meijerg`[#13558](https://github.com/sympy/sympy/pull/13558)
@@ -52,5 +52,11 @@ I started contributing to SymPy in early November 2017 by solving Easy-to-Fix bu
 * (**Merged**) `Added few functions used in rules of RUBI`[#14279](https://github.com/sympy/sympy/pull/14279)
 
 * (**Open**) `Removed repeated definition of some CustomConstraints in RUBI`[#14391](https://github.com/sympy/sympy/pull/14391)
+
+# The Project
+
+
+## The Problem and Motivations
+
 
 
