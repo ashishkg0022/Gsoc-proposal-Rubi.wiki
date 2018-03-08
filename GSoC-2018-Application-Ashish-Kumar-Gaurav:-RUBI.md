@@ -22,4 +22,35 @@ I'm proficient in C and Python. I was introduced to Object Oriented Programming 
 
 ## Contributions to Sympy
 
+I started contributing to SymPy in early November 2017 by solving Easy-to-Fix bugs. After that in Decmber I implemented ordinal arithmetics. I learned a lot through this implementation. here is a list of all my contributions so far in chronological order:
+
+
 * (**Merged**) `added is_number property for meijerg`[#13558](https://github.com/sympy/sympy/pull/13558)
+
+* (**Merged**) `removes error from meijerint_definite()`[#13562](https://github.com/sympy/sympy/pull/13562)
+
+* (**Merged**) `Resolves RecursionError in latex representation`[#13564](https://github.com/sympy/sympy/pull/13564)
+
+* (**Merged**) `modifying accessibility of S.Reals and S.Complexes `[#13572](https://github.com/sympy/sympy/pull/13572)
+
+* (**Merged**) `Added two possibilities in Mod( )`[#13581](https://github.com/sympy/sympy/pull/13581)
+
+* (**Merged**) `passing a printer to codegen()`[#13587](https://github.com/sympy/sympy/pull/13587)
+
+* (**Merged**) `Fixed bug for polytool.poly( )`[#13588](https://github.com/sympy/sympy/pull/13588)
+
+* (**Merged**) `Added check of integration while finding Fourier Transform `[#13595](https://github.com/sympy/sympy/pull/13595)
+
+* (**Merged**) `Removed bug from Complement`[#13615](https://github.com/sympy/sympy/pull/13615)
+
+* (**Merged**) `Implementation of ordinal arithmetics`[#13682](https://github.com/sympy/sympy/pull/13682)
+
+* (**Merged**) `Minor change in RUBI`[#14090](https://github.com/sympy/sympy/pull/14090)
+
+* (**Merged**) `Fixed Bugs in Utility Function of RUBI `[#14173](https://github.com/sympy/sympy/pull/14173)
+
+* (**Merged**) `Added few functions used in rules of RUBI`[#14279](https://github.com/sympy/sympy/pull/14279)
+
+* (**Open**) `Removed repeated definition of some CustomConstraints in RUBI`[#14391](https://github.com/sympy/sympy/pull/14391)
+
+
