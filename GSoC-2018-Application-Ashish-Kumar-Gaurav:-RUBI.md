@@ -92,8 +92,16 @@ Currently there are following rules file in rubi module :
 * trinomial_products.py
 * logarithms.py        
 
-But all these rules can not be loaded due to various bugs and errors. As of now algebraic rules, which consist of `linear_products`, `quadratic_products` and `binomial_products` are being imported. Rest all rules needs to be correctes so that they can be loaded and used.
+But all these rules can not be loaded due to various bugs and errors. As of now algebraic rules, which consist of `linear_products`, `quadratic_products` and `binomial_products` are being imported. Rest all rules needs to be corrected so that they can be loaded and used.
 
-A function named `get_matching_rule_definition` has been defined in rubi.
+//A function named `get_matching_rule_definition` has been defined in rubi.
 
-### 2.
+### 2. Identification and fixation errors and bugs
+
+In many cases, these rules give wrong result or may raise exceptions
+
+### 3. Utility functions 
+
+The performance of rubi has a significant dependence on utility functions. Last year Abdullah mainly worked on utility functions and its testing. But still it gives wrong results in some places. Also some utility functions like `Dist` , `FixRhsIntRule` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete and correct.
+
+### 4. Test set for integral expressions
