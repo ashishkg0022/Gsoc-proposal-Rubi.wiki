@@ -92,4 +92,8 @@ Currently there are following rules file in rubi module :
 * trinomial_products.py
 * logarithms.py        
 
-But all these rules can not be loaded due to various bugs and errors. As of now algebraic rules, which consist of `linear_products`, `quadratic_products` and `binomial_products` are being imported.
+But all these rules can not be loaded due to various bugs and errors. As of now algebraic rules, which consist of `linear_products`, `quadratic_products` and `binomial_products` are being imported. Rest all rules needs to be correctes so that they can be loaded and used.
+
+A function named `get_matching_rule_definition` has been defined in rubi.
+
+### 2.
