@@ -68,5 +68,28 @@ Currently in rubi module of sympy, the structure has been ported. But the code h
 While testing, it is expected to face a lot of errors and bugs. They need to be fixed.
 Also it takes a lot of time to load the rules. The loading time needs to be improved. Next important thing is version of original RUBI. Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgraded to  4.14.7. So the changes needs to be updated too.
 
-## Th
+# The Plan
 
+### 1. Loading of all rules in rubi
+
+Currently there are following rules file in rubi module :
+                      
+* miscellaneous_algebraic.py
+* binomial_products.py          
+* miscellaneous_integration.py
+* exponential.py          
+* miscellaneous_trig.py
+* hyperbolic.py                 
+* piecewise_linear.py
+* quadratic_products.py
+* integrand_simplification.py   
+* secant.py
+* inverse_hyperbolic.py         
+* sine.py
+* inverse_trig.py               
+* tangent.py
+* linear_products.py
+* trinomial_products.py
+* logarithms.py        
+
+But all these rules can not be loaded due to various bugs and errors. As of now algebraic rules, which consist of `linear_products`, `quadratic_products` and `binomial_products` are being imported.
