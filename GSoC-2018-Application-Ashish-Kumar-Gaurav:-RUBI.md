@@ -56,7 +56,17 @@ I started contributing to SymPy in early November 2017 by solving Easy-to-Fix bu
 # The Project
 
 
-## The Problem and Motivations
+## Brief Overview
 
+Rubi is an entirely new inclusion into SymPy. 
+It consists of more than 10,000 rules to cover a wide variety of indefinite integration. Currently SymPy uses algorithms for indefinite integration which are slow and presents results which are not simplified. Rubi utilizes a set of well defined rules which makes it smart to present the results in a more symmetric and simplified manner.
+Last year, Abdullah Javed Nesar and Arihant Parsoya, worked on it as Google Summer of Code project. But there is still a lot of work to do, as the rules raise exceptions or give wrong results.
 
+## Problem and Motivation
+
+Currently in rubi module of sympy, the structure has been ported. But the code has only been tested for Algebraic rules. There are many other test sets for different types of integrands. They need to be tested.
+While testing, it is expected to face a lot of errors and bugs. They need to be fixed.
+Also it takes a lot of time to load the rules. The loading time needs to be improved. Next important thing is version of original RUBI. Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgraded to  4.14.7. So the changes needs to be updated too.
+
+## Th
 
