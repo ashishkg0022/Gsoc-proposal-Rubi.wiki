@@ -102,9 +102,9 @@ In many cases, these rules give wrong result or may raise exceptions
 
 ### 3. Utility functions 
 
-The performance of rubi has a significant dependence on utility functions. Last year Abdullah mainly worked on utility functions and its testing. But still it gives wrong results in some places. Also some utility functions like `Dist` , `FixRhsIntRule` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete and correct.
+The performance of rubi has a significant dependence on utility functions. Last year Abdullah mainly worked on utility functions and its testing. But still it gives wrong results in some places. Many of them has wrong definitons and they are not tested properly. Also some utility functions like `Dist` , `FixRhsIntRule` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete and correct.
 
-Also in utility functions the SymPy’s pattern matcher is to be replaced with matchpy. There are functions like `ExpandAlgebraicFunction`, `MatchQ`, `CollectReciprocals`, `MergeMonomials, `RationalFunctionExpand` etc, which uses sympy's matcher. These should be replaced with mathcpy.
+Also in utility functions the SymPy’s naive pattern matcher which is quite slow is to be replaced with matchpy  to enhance the performance. There are functions like `ExpandAlgebraicFunction`, `MatchQ`, `CollectReciprocals`, `MergeMonomials, `RationalFunctionExpand` etc, which uses sympy's matcher. These should be replaced with mathcpy.
 For example 
 ```python
 def MatchQ(expr, pattern, *var):
@@ -115,9 +115,13 @@ def MatchQ(expr, pattern, *var):
     else:
         return None
 ```
+This should be replaced with matchpy's `match` .
 
 ### 4. Test set for integral expressions
 
 There are large test sets on website of [RUBI](http://www.apmaths.uwo.ca/~arich/). Sympy hardly contains the required amount of tests. These tests need to be tested and set of tests are to be created in sympy itself, that will check the performance of rubi in sympy.
 
-### 5. 
+### 5. Update rules and utility functions to new version of rubi 
+
+Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgraded to  4.14.7. So the changes needs to be updated too. There are new utility functions and also many utility functions are renamed. So accordingly the rules has to be updated. Also new rules has been added.
+
