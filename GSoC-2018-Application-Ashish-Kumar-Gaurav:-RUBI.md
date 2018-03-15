@@ -115,7 +115,23 @@ def MatchQ(expr, pattern, *var):
     else:
         return None
 ```
-This should be replaced with matchpy's `match` .
+This should be replaced with matchpy's `match` like this:
+```python
+def MatchQ(expr, pattern, *var):
+    from matchpy import match as ma
+    from matchpy import is_match
+    # returns the matched arguments after matching pattern with expression
+    m = list(ma(expr, pattern))
+    if m:
+        a = []
+        for substitution in m:
+            a.append(tuple(substitution[i] for i in var)) 
+        return a
+    else:
+        return None
+```
+
+There is also `is_match` function in matchpy which returns if a pattern matches. So by using more enhanced functions of matchpy, utility functions can be improved.
 
 ### 4. Test set for integral expressions
 
