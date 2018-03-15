@@ -101,7 +101,7 @@ CPU times: user 2min 12s, sys: 421 ms, total: 2min 13s
 Wall time: 2min 15s
 ```
 
-One of the main reason for this is repeated definitons 
+One of the main reason for this is the repeated definitons of`CustomConstraints` , which currently uses 
 
 Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, which will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int // Downvalues`. These `DownValues` are parsed using the parsetools 
 
