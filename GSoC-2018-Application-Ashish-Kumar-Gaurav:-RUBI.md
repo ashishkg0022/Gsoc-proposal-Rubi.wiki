@@ -94,7 +94,7 @@ Currently there are following rules file in rubi module :
 
 But all these rules can not be loaded due to various bugs and errors. As of now algebraic rules, which consist of `linear_products`, `quadratic_products` and `binomial_products` are being imported. Rest all rules needs to be corrected so that they can be loaded and used.
 
-Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, which will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int//Downvalues`. These `DownValues` are parsed using the parsetools 
+Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, which will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int // Downvalues`. These `DownValues` are parsed using the parsetools 
 
 //A function named `get_matching_rule_definition` has been defined in rubi.
 
@@ -143,3 +143,6 @@ There are large test sets on website of [RUBI](http://www.apmaths.uwo.ca/~arich/
 
 Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgraded to  4.14.7. So the changes needs to be updated too. There are new utility functions and also many utility functions are renamed. So accordingly the rules has to be updated. Also new rules has been added.
 
+### 6. Proper test cases for parsetools
+
+I think the set of tests for parsetools needs to be enhanced. Parsetools depends upon `sympify`, `Function`, `Set`, `Symbol` etc. Any changes in these part or ay changes in parts which affect these may cause parsetools to fail. So a proper set of test keeps a check on the correctnes of parsetools.
