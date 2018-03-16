@@ -108,20 +108,23 @@ For example
 ```python
 CustomConstraint(lambda a, x: FreeQ(a, x))
 ```
-This definition has been used a large number of times  in the rules (~500 times in only `quadratic products`). Similarly there are large number of redefining of the same `CustomConstraint`.
+This definition has been used a large number of times  in the rules (~500 times only in `quadratic products`). Similarly there are large number of redefining of the same `CustomConstraint`.
 
 One way to fix this is by defining a constraint only once in some `constraints.py` and importing instead of redefining. Like the following:
 Instead of
 ```python
 pattern = Pattern(..., CustomConstraint(lambda a, x: FreeQ(a, x)))
 ```
-we would write
+we could write
 ```python
 constraint_freeq_a = CustomConstraint(lambda a, x: FreeQ(a, x))
 ...
 pattern = Pattern(..., constraint_freeq_a)
 ```
+
 Then we can reuse `constraint_freeq_a` for every occurence of that constraint. 
+
+
 Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, which will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int // Downvalues`. These `DownValues` are parsed using the parsetools 
 
 ### 2. Identification and fixation errors and bugs
