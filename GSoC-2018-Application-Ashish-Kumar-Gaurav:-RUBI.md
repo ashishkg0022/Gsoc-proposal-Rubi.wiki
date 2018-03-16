@@ -122,6 +122,7 @@ constraint_freeq_a = CustomConstraint(lambda a, x: FreeQ(a, x))
 pattern = Pattern(..., constraint_freeq_a)
 ```
 
+
 Then we can reuse `constraint_freeq_a` for every occurence of that constraint. 
 
 
