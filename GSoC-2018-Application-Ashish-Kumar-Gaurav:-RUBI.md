@@ -145,6 +145,7 @@ Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, whi
 ### 2. Identification and fixation errors and bugs
 
 In many cases, these rules give wrong result or may raise exceptions. There are many undefined functions, which needs to be defined properly. Also rules gives some times wrong results. 
+
 for example
 
 ```python
