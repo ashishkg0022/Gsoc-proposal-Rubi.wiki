@@ -102,8 +102,10 @@ if only algebraic rules are being loaded :
 CPU times: user 2min 12s, sys: 421 ms, total: 2min 13s
 Wall time: 2min 15s
 ```
+
 * #### Repeated definition of same CustomConstraint
 One of the main reason for this is the repeated definitons of the same `CustomConstraint` , which currently uses the definition of lambda functions.
+
 For example
 ```python
 CustomConstraint(lambda a, x: FreeQ(a, x))
@@ -111,11 +113,13 @@ CustomConstraint(lambda a, x: FreeQ(a, x))
 This definition has been used a large number of times  in the rules (~500 times only in `quadratic products`). Similarly there are large number of redefining of the same `CustomConstraint`.
 
 One way to fix this is by defining a constraint only once in some `constraints.py` and importing instead of redefining. Like the following:
+
 Instead of
 ```python
 pattern = Pattern(..., CustomConstraint(lambda a, x: FreeQ(a, x)))
 ```
 we could write
+
 ```python
 constraint_freeq_a = CustomConstraint(lambda a, x: FreeQ(a, x))
 ...
