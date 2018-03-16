@@ -125,6 +125,18 @@ pattern = Pattern(..., constraint_freeq_a)
 
 Then we can reuse `constraint_freeq_a` for every occurence of that constraint. 
 
+The above code can be extended to remove the dependence of rules on `lambda` functions like the following example:
+```python
+def free_q(a, x):
+        return FreeQ(a, x)
+
+    constraint_freeq_a = CustomConstraint(free_q)
+
+def replacement(x, m):
+    return x**(m + S(1))/(m + S(1))
+
+rule = ReplacementRule(pattern, replacement)
+```
 
 Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, which will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int // Downvalues`. These `DownValues` are parsed using the parsetools 
 
