@@ -173,6 +173,8 @@ The performance of rubi has a significant dependence on utility functions. Last 
 
 Some utility functions like `Dist` , `FixRhsIntRule` , `DerivativeDivides` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete .
 
+* #### Replacing SymPy’s pattern matcher with matchpy
+
 Also in utility functions the SymPy’s naive pattern matcher which is quite slow is to be replaced with matchpy  to enhance the performance. There are functions like `ExpandAlgebraicFunction`, `MatchQ`, `CollectReciprocals`, `MergeMonomials, `RationalFunctionExpand` etc, which uses sympy's matcher. These should be replaced with mathcpy.
 
 For example 
