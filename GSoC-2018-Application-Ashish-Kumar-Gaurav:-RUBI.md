@@ -126,7 +126,7 @@ constraint_freeq_a = CustomConstraint(lambda a, x: FreeQ(a, x))
 pattern = Pattern(..., constraint_freeq_a)
 ```
 
-Then we can reuse `constraint_freeq_a` for every occurence of that constraint. 
+Then we can reuse `constraint_freeq_a` for every occurence of that constraint. This could reduce the loading time sufficiently.  
 
 * #### Dependencies on lambda functions
 
@@ -143,7 +143,8 @@ def replacement(x, m):
 rule = ReplacementRule(pattern, replacement)
 rubi.add(rule)
 ```
-
+So defining proper functions as above, can remove the dependence of rules on lambda functions. Hence loading time will be much less than current state. 
+  
 Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, which will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int // Downvalues`. These `DownValues` are parsed using the parsetools 
 
 ### 2. Identification and fixation errors and bugs
@@ -166,7 +167,11 @@ A function named `get_matching_rule_definition(expr, var)` has been defined in r
 
 ### 3. Utility functions 
 
-The performance of rubi has a significant dependence on utility functions. Last year Abdullah mainly worked on utility functions and its testing. But still it gives wrong results in some places. Many of them has wrong definitons and they are not tested properly. Also some utility functions like `Dist` , `FixRhsIntRule` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete and correct.
+The performance of rubi has a significant dependence on utility functions. Last year Abdullah mainly worked on utility functions and its testing. But still it gives wrong results in some places. Many of them has wrong definitons and they are not tested properly.
+
+* #### Missing Utility Functions
+
+Some utility functions like `Dist` , `FixRhsIntRule` , `DerivativeDivides` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete .
 
 Also in utility functions the SymPy’s naive pattern matcher which is quite slow is to be replaced with matchpy  to enhance the performance. There are functions like `ExpandAlgebraicFunction`, `MatchQ`, `CollectReciprocals`, `MergeMonomials, `RationalFunctionExpand` etc, which uses sympy's matcher. These should be replaced with mathcpy.
 
