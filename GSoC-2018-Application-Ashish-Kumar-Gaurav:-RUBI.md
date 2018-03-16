@@ -1,3 +1,5 @@
+
+***
 ## About Me
 
 ### Username and Contact Information
@@ -101,8 +103,18 @@ CPU times: user 2min 12s, sys: 421 ms, total: 2min 13s
 Wall time: 2min 15s
 ```
 
-One of the main reason for this is the repeated definitons of`CustomConstraints` , which currently uses 
+One of the main reason for this is the repeated definitons of the same `CustomConstraint` , which currently uses the definition of lambda functions.
+For example
 
+```python
+pattern3 = Pattern(Integral(S(1)/(a_ + x_*WC('b', S(1))), x_), CustomConstraint(lambda a, x: FreeQ(a, x)), CustomConstraint(lambda b, x: FreeQ(b, x)), CustomConstraint(lambda a, b, x: FreeQ(List(a, b), x)))
+    rule3 = ReplacementRule(pattern3, lambda a, b, x : log(RemoveContent(a + b*x, x))/b)
+    rubi.add(rule3)
+
+pattern4 = Pattern(Integral((x_*WC('b', S(1)) + WC('a', S(0)))**m_, x_), CustomConstraint(lambda a, x: FreeQ(a, x)), CustomConstraint(lambda b, x: FreeQ(b, x)), CustomConstraint(lambda m, x: FreeQ(m, x)), CustomConstraint(lambda m: NonzeroQ(m + S(1))))
+    rule4 = ReplacementRule(pattern4, lambda a, b, m, x : (a + b*x)**(m + S(1))/(b*(m + S(1))))
+    rubi.add(rule4)
+```
 Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, which will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int // Downvalues`. These `DownValues` are parsed using the parsetools 
 
 ### 2. Identification and fixation errors and bugs
