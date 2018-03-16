@@ -144,15 +144,27 @@ Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, whi
 
 ### 2. Identification and fixation errors and bugs
 
-In many cases, these rules give wrong result or may raise exceptions. There are many undefined functions, which needs to be defined proerly
+In many cases, these rules give wrong result or may raise exceptions. There are many undefined functions, which needs to be defined properly. Also rules gives some times wrong results. 
+for example
 
-//A function named `get_matching_rule_definition` has been defined in rubi.
+```python
+rubi_integrate(x**4*Sqrt(a + b*x**2),x)
+```
+
+gives 
+```
+RecursionError: maximum recursion depth exceeded
+```
+
+A function named `get_matching_rule_definition(expr, var)` has been defined in rubi, which returns the list or rules which match to `expr` . In cases of wrong results this function proves to be helpful. 
+
 
 ### 3. Utility functions 
 
 The performance of rubi has a significant dependence on utility functions. Last year Abdullah mainly worked on utility functions and its testing. But still it gives wrong results in some places. Many of them has wrong definitons and they are not tested properly. Also some utility functions like `Dist` , `FixRhsIntRule` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete and correct.
 
 Also in utility functions the SymPy’s naive pattern matcher which is quite slow is to be replaced with matchpy  to enhance the performance. There are functions like `ExpandAlgebraicFunction`, `MatchQ`, `CollectReciprocals`, `MergeMonomials, `RationalFunctionExpand` etc, which uses sympy's matcher. These should be replaced with mathcpy.
+
 For example 
 ```python
 def MatchQ(expr, pattern, *var):
@@ -163,6 +175,7 @@ def MatchQ(expr, pattern, *var):
     else:
         return None
 ```
+
 This should be replaced with matchpy's `match` like this:
 ```python
 def MatchQ(expr, pattern, *var):
