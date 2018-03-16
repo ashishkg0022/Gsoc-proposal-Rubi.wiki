@@ -102,7 +102,7 @@ if only algebraic rules are being loaded :
 CPU times: user 2min 12s, sys: 421 ms, total: 2min 13s
 Wall time: 2min 15s
 ```
-
+* #### Repeated definition of same CustomConstraint
 One of the main reason for this is the repeated definitons of the same `CustomConstraint` , which currently uses the definition of lambda functions.
 For example
 ```python
@@ -122,8 +122,9 @@ constraint_freeq_a = CustomConstraint(lambda a, x: FreeQ(a, x))
 pattern = Pattern(..., constraint_freeq_a)
 ```
 
-
 Then we can reuse `constraint_freeq_a` for every occurence of that constraint. 
+
+* #### Dependencies on lambda functions
 
 The above code can be extended to remove the dependence of rules on `lambda` functions like the following example:
 ```python
