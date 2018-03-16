@@ -144,7 +144,7 @@ Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, whi
 
 ### 2. Identification and fixation errors and bugs
 
-In many cases, these rules give wrong result or may raise exceptions
+In many cases, these rules give wrong result or may raise exceptions. There are many undefined functions, which needs to be defined proerly
 
 //A function named `get_matching_rule_definition` has been defined in rubi.
 
