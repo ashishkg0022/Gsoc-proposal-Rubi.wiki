@@ -130,7 +130,7 @@ The above code can be extended to remove the dependence of rules on `lambda` fun
 def free_q(a, x):
         return FreeQ(a, x)
 
-    constraint_freeq_a = CustomConstraint(free_q)
+constraint_freeq_a = CustomConstraint(free_q)
 
 def replacement(x, m):
     return x**(m + S(1))/(m + S(1))
