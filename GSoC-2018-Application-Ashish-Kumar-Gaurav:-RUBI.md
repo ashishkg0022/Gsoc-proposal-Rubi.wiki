@@ -255,6 +255,21 @@ While testing the cases, major part of debugging will be done.
 
 Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgraded to  4.14.7. So the changes needs to be updated too. There are new utility functions and also many utility functions are renamed. So accordingly the rules has to be updated. Also new rules has been added.
 
+* #### Changes 
+
+* ZeroQ (removed)
+* PossibleZeroQ (added)
+* NonzeroQ (removed)
+* ILtQ (added)
+* IGtQ (added)
+* LtQ (added)
+* GtQ (added)
+* RealNumberQ (added)
+
+etc. 
+There are a lot changes in utility functions. It has been improved a lot. So this enhancement of the utility functions will result in less errors in finding integrals. 
+
+
 
 ### 6. Proper test cases for parsetools
 
