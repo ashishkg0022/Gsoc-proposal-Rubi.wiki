@@ -173,7 +173,7 @@ The performance of rubi has a significant dependence on utility functions. Last 
 
 * #### Missing Utility Functions
 
-Some utility functions like `Dist` , `FixRhsIntRule` , `DerivativeDivides` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete. I have implemented till now `Dist` and `DerivativeDivides` and few small utility function. Some of the important missing utility functions are as:
+Some utility functions like `Dist` , `FixRhsIntRule` , `DerivativeDivides` etc were not implemented last year. As rubi has a high dependence on them, the set of utility functions needs to be complete. I have implemented till now `Dist` and `DerivativeDivides` and few small utility function. Some of the missing utility functions are as:
 
 * FixIntRule
 * FixIntRules
