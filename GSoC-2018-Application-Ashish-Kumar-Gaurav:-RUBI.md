@@ -262,11 +262,8 @@ Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgra
 #### Few Changes 
 
 * ZeroQ (removed)
-
 * PossibleZeroQ (added)
-
 * NonzeroQ (removed)
-
 * ILtQ (added)
 * IGtQ (added)
 * LtQ (added)
