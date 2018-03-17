@@ -185,6 +185,10 @@ etc.
 
 Also functions which are pre-defined in Mathematica but not in sympy needs to be defined. It includes functions such as `SinIntegral`, `CosIntegral`, `Optional` etc.
 
+* #### Fixing bugs in the utility functions
+
+There are probably lots of bugs in the utility functions. This is also a reason for wrong results of integral expression. The set of test of the utility funtion is not so enhanced. In cases of wrong integrals, the output of the utility function has to be matched with Mathematica's output. Also in some cases the bug is due to impropoer definitions. 
+
 * #### Replacing SymPy’s pattern matcher with matchpy
 
 Also in utility functions the SymPy’s naive pattern matcher which is quite slow is to be replaced with matchpy  to enhance the performance. There are functions like `ExpandAlgebraicFunction`, `MatchQ`, `CollectReciprocals`, `MergeMonomials, `RationalFunctionExpand` etc, which uses sympy's matcher. These should be replaced with mathcpy.
