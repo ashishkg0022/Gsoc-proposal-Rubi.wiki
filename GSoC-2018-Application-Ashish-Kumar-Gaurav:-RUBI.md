@@ -136,6 +136,7 @@ def free_q(a, x):
         return FreeQ(a, x)
 
 constraint_freeq_a = CustomConstraint(free_q)
+pattern = Pattern(..., constraint_freeq_a)
 
 def replacement(x, m):
     return x**(m + S(1))/(m + S(1))
