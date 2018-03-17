@@ -133,7 +133,7 @@ Then we can reuse `constraint_freeq_a` for every occurence of that constraint. T
 The above code can be extended to remove the dependence of rules on `lambda` functions like the following example:
 ```python
 def free_q(a, x):
-        return FreeQ(a, x)
+    return FreeQ(a, x)
 
 constraint_freeq_a = CustomConstraint(free_q)
 pattern = Pattern(..., constraint_freeq_a)
