@@ -255,7 +255,7 @@ While testing the cases, major part of debugging will be done.
 
 Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgraded to  4.14.7. So the changes needs to be updated too. There are new utility functions and also many utility functions are renamed. So accordingly the rules has to be updated. Also new rules has been added.
 
-* #### Changes 
+** #### Changes 
 
 * ZeroQ (removed)
 * PossibleZeroQ (added)
