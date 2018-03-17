@@ -208,6 +208,8 @@ def EvenQ(u):
     return u.is_Integer and u%2 == 0
 ```
 
+The above is just a small example. There are more bugs in utility function , which could be a major reason for wrong results. The test cases regarding this also needs to be improved.
+
 * #### Replacing SymPy’s pattern matcher with matchpy
 
 Also in utility functions the SymPy’s naive pattern matcher which is quite slow is to be replaced with matchpy  to enhance the performance. There are functions like `ExpandAlgebraicFunction`, `MatchQ`, `CollectReciprocals`, `MergeMonomials, `RationalFunctionExpand` etc, which uses sympy's matcher. These should be replaced with mathcpy.
