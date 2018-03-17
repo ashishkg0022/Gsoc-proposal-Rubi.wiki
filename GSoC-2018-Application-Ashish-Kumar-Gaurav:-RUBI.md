@@ -187,6 +187,9 @@ Some utility functions like `Dist` , `FixRhsIntRule` , `DerivativeDivides` etc w
 
 etc.
 
+As an example, here is the implementation of ('TODO'..........................)
+
+
 Also functions which are pre-defined in Mathematica but not in sympy needs to be defined. It includes functions such as `SinIntegral`, `CosIntegral`, `Optional` etc.
 
 * #### Fixing bugs in the utility functions
