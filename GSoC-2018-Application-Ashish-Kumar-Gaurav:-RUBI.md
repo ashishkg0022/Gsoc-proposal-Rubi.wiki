@@ -180,6 +180,10 @@ Some utility functions like `Dist` , `FixRhsIntRule` , `DerivativeDivides` etc w
 * FixRhsIntRule
 * HeldFormQ
 * CalculusFreeQ
+* DeleteCases
+* SubstForInverseFunctionOfQuotientOfLinears
+* ContentFactorAux
+
 
 etc.
 
@@ -265,6 +269,8 @@ Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgra
 * LtQ (added)
 * GtQ (added)
 * RealNumberQ (added)
+* NormalizeHyperbolic (added)
+* SubstNonbinomial(added)
 
 etc. 
 There are a lot changes in utility functions. It has been improved a lot. So this enhancement of the utility functions will result in less errors in finding integrals. 
