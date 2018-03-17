@@ -62,6 +62,7 @@ I started contributing to SymPy in early November 2017 by solving Easy-to-Fix bu
 
 Rubi is an entirely new inclusion into SymPy. 
 It consists of more than 10,000 rules to cover a wide variety of indefinite integration. Currently SymPy uses algorithms for indefinite integration which are slow and presents results which are not simplified. Rubi utilizes a set of well defined rules which makes it smart to present the results in a more symmetric and simplified manner.
+
 Last year, Abdullah Javed Nesar and Arihant Parsoya, worked on it as Google Summer of Code project. But there is still a lot of work to do, as the rules raise exceptions or give wrong results.
 
 ## Problem and Motivation
@@ -166,7 +167,7 @@ RecursionError: maximum recursion depth exceeded
 A function named `get_matching_rule_definition(expr, var)` has been defined in rubi, which returns the list or rules which match to `expr` . In cases of wrong results this function proves to be helpful. 
 
 
-### 3. Utility functions 
+### 3. Utility Functions 
 
 The performance of rubi has a significant dependence on utility functions. Last year Abdullah mainly worked on utility functions and its testing. But still it gives wrong results in some places. Many of them has wrong definitons and they are not tested properly.
 
@@ -182,8 +183,8 @@ Some utility functions like `Dist` , `FixRhsIntRule` , `DerivativeDivides` etc w
 
 etc.
 
-Also functions which are pre-defined in Mathematica but not in sympy needs to be defined. It includes functions such as 
- 
+Also functions which are pre-defined in Mathematica but not in sympy needs to be defined. It includes functions such as `SinIntegral`, `CosIntegral`, `Optional` etc.
+
 * #### Replacing SymPy’s pattern matcher with matchpy
 
 Also in utility functions the SymPy’s naive pattern matcher which is quite slow is to be replaced with matchpy  to enhance the performance. There are functions like `ExpandAlgebraicFunction`, `MatchQ`, `CollectReciprocals`, `MergeMonomials, `RationalFunctionExpand` etc, which uses sympy's matcher. These should be replaced with mathcpy.
