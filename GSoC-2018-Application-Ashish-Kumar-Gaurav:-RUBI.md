@@ -268,17 +268,11 @@ Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgra
 * NonzeroQ (removed)
 
 * ILtQ (added)
-
 * IGtQ (added)
-
 * LtQ (added)
-
 * GtQ (added)
-
 * RealNumberQ (added)
-
 * NormalizeHyperbolic (added)
-
 * SubstNonbinomial(added)
 
 etc. 
