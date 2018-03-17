@@ -247,6 +247,10 @@ There is also `is_match` function in matchpy which returns if a pattern matches.
 
 There are large test sets on website of [RUBI](http://www.apmaths.uwo.ca/~arich/). Sympy hardly contains the required amount of tests. These tests need to be tested and set of tests are to be created in sympy itself, that will check the performance of rubi in sympy.
 
+The integraton test suite results on rubi's website shows that it dramatically out-performs Maple and Mathematica. Rubi is optimal in 99.8 % cases of the test cases, which is very high when compared to Mathmetica  (81.9 %) and Maple (62.1 %) .
+
+While testing the cases, major part of debugging will be done. 
+
 ### 5. Update rules and utility functions to new version of rubi 
 
 Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgraded to  4.14.7. So the changes needs to be updated too. There are new utility functions and also many utility functions are renamed. So accordingly the rules has to be updated. Also new rules has been added.
