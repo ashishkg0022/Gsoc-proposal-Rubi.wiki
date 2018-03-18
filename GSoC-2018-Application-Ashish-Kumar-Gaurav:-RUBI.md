@@ -315,3 +315,25 @@ contribute full time since there will be no exams or tests.
 
 How do I fit in?
 -----------------
+
+I have been working with sympy from quite some time. I am familiar with
+a significant section of the rubi's code and related Mathematica's part
+and I am well aware of the challenges of this project. Some of my contributions
+to sympy are directly relevant to the this project. For example I have implemented `Dist`, `DerivativeDivides` and 
+some of the missing utility functions. I also tried to reduce the loading time, but
+I have to update parsetools for automatic generating of rules.
+
+I am confident that I have the skills and the experience to succesfully
+complete the project.
+
+Though there are some loose ends like I don't have a very clear idea of how
+to generate decision tree and I don't claim to have read all about it.
+But I can fill these gaps in the pre gsoc period,
+and many other details can be worked out during the coding period.
+
+Relevant Issues/ Discussions and References
+---------------------------------------------
+
+1. Arihant's [GSoC final report](https://parsoyaarihant.github.io/blog/gsoc/2017/08/28/GSoC17-Final-Report.html)
+2. Abdullah's [GSoC final report](https://github.com/sympy/sympy/wiki/GSoC-2017-Report-Abdullah-Javed-Nesar:-Rule-based-Integrator)
+3. Gitter discussion : https://gitter.im/sympy/Rubi-GSoC17
