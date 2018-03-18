@@ -284,3 +284,17 @@ There are a lot of changes in utility functions. It has been improved a lot. So 
 ### 6. Proper test cases for parsetools
 
 I think the set of tests for parsetools needs to be enhanced. Parsetools depends upon `sympify`, `Function`, `Set`, `Symbol` etc. Any changes in these part or ay changes in parts which affect these may cause parsetools to fail. So a proper set of test keeps a check on the correctnes of parsetools.
+
+## Timeline (tentative)
+
+
+
+
+**Any Plans/Commitment (During GSoC)**
+
+I have no major plans for summer and I will contribute full time for 40 - 50
+hours a week. My college restart in mid July but I will still be able to
+contribute full time since there will be no exams or tests.
+
+How do I fit in?
+-----------------
