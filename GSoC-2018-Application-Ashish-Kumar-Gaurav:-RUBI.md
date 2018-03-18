@@ -71,7 +71,7 @@ Currently in rubi module of sympy, the structure has been ported. But the code h
 While testing, it is expected to face a lot of errors and bugs. They need to be fixed.
 Also it takes a lot of time to load the rules. The loading time needs to be improved. Next important thing is version of original RUBI. Last year Arihant and Abdullah worked with was 4.10.8, but now it has been upgraded to  4.14.7. So the changes needs to be updated too.
 
-# The Plan
+# Work Overview
 
 ### 1. Loading of all rules in rubi
 
