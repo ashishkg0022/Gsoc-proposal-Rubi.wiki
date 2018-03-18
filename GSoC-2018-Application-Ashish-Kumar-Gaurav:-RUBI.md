@@ -151,7 +151,7 @@ Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, whi
 
 ### 2. Identification and fixation errors and bugs
 
-In many cases, these rules give wrong result or may raise exceptions. There are many undefined functions, which needs to be defined properly. Also rules gives some times wrong results. 
+This is the major and important task that needs to be done. Rubi currently requires a lot of debugging. In many cases, these rules give wrong result or may raise exceptions. There are many undefined functions, which needs to be defined properly. Also rules give some times wrong results. Major part of my project's work will be to debug all errors and bugs. We need to have a correct set of rules.
 
 for example
 
