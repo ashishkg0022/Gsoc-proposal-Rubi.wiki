@@ -337,3 +337,7 @@ Relevant Issues/ Discussions and References
 1. Arihant's [GSoC final report](https://parsoyaarihant.github.io/blog/gsoc/2017/08/28/GSoC17-Final-Report.html)
 2. Abdullah's [GSoC final report](https://github.com/sympy/sympy/wiki/GSoC-2017-Report-Abdullah-Javed-Nesar:-Rule-based-Integrator)
 3. Gitter discussion : https://gitter.im/sympy/Rubi-GSoC17
+4. [RUBI](http://www.apmaths.uwo.ca/~arich/) website
+5. Matchpy's issue [#27](https://github.com/HPAC/matchpy/issues/27)
+6. [Mathematica's reference of rules and pattern](http://reference.wolfram.com/language/guide/RulesAndPatterns.html)
+7. [#13243](https://github.com/sympy/sympy/issues/13243) Improvements to Rubi
