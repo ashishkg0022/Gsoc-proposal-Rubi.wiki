@@ -184,13 +184,25 @@ Some utility functions like `Dist` , `FixRhsIntRule` , `DerivativeDivides` etc w
 * SubstForInverseFunctionOfQuotientOfLinears
 * ContentFactorAux
 
-
 etc.
 
-As an example, here is the implementation of ('TODO'..........................)
+Also functions which are pre-defined in Mathematica but not in sympy needs to be defined. It includes functions such as `SinIntegral`, `CosIntegral`, `Optional`, `Hold`, `HoldForm` etc.
 
+As an example, here is the implementation of `Hold` and `HeldFormQ` : 
 
-Also functions which are pre-defined in Mathematica but not in sympy needs to be defined. It includes functions such as `SinIntegral`, `CosIntegral`, `Optional` etc.
+```python
+def Hold(expr):
+    from sympy import UnevaluatedExpr
+    return UnevaluatedExpr(expr)
+
+def HeldFormQ(u):
+    if AtomQ(Head(u)):
+        MemberQ([Hold],Head(u))
+
+    else:
+        HeldFormQ(Head(u))
+
+```
 
 * #### Fixing bugs in the utility functions
 
