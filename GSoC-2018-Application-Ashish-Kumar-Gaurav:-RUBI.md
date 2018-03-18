@@ -287,10 +287,27 @@ I think the set of tests for parsetools needs to be enhanced. Parsetools depends
 
 ## Timeline (tentative)
 
+#### Community Bonding period (23rd April - 14th May) and Week 1
+
+
+#### Week 2, 3 and 4
+
+
+#### Week 5 , 6 and 7
+
+
+#### Week 8, 9 and 10
+
+
+#### Week 11 and 12
+
+
+#### Week 13 
 
 
 
-**Any Plans/Commitment (During GSoC)**
+
+### Any Plans/Commitment (During GSoC)
 
 I have no major plans for summer and I will contribute full time for 40 - 50
 hours a week. My college restart in mid July but I will still be able to
