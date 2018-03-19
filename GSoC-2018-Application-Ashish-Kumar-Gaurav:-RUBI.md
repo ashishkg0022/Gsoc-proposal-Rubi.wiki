@@ -49,11 +49,11 @@ I started contributing to SymPy in early November 2017 by solving Easy-to-Fix bu
 
 * (**Merged**) `Minor change in RUBI`[#14090](https://github.com/sympy/sympy/pull/14090)
 
-* (**Merged**) `Fixed Bugs in Utility Function of RUBI `[#14173](https://github.com/sympy/sympy/pull/14173)
+* (**Merged**) `Fixed Bugs in Utility Function of RUBI `[#14173](https://github.com/sympy/sympy/pull/14173) This Pr added few utility functions like `Dist`, etc and fixed few bugs in `SimpHelp` , `_FixSimplfy` etc.
 
-* (**Merged**) `Added few functions used in rules of RUBI`[#14279](https://github.com/sympy/sympy/pull/14279)
+* (**Merged**) `Added few functions used in rules of RUBI`[#14279](https://github.com/sympy/sympy/pull/14279) This Pr added few functions that were used in rules of RUBI but definitions were missing like `DerivativeDivides`, `LogIntegral`.
 
-* (**Open**) `Removed repeated definition of some CustomConstraints in RUBI`[#14391](https://github.com/sympy/sympy/pull/14391)
+* (**Open**) `Removed repeated definition of some CustomConstraints in RUBI`[#14391](https://github.com/sympy/sympy/pull/14391) This Pr reduces the loading time of rules. It is not complete . I need to update `parsetools` . It will soon be completed.
 
 # The Project
 
