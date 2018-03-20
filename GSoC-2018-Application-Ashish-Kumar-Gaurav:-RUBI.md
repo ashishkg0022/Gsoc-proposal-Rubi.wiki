@@ -312,12 +312,21 @@ I think the set of tests for parsetools needs to be enhanced. Parsetools depends
 
 #### Week 2, 3 and 4
 
+* Load rules of `integrand_simplification` , `trinomial_products`, `miscellaneous_algebraic`, `exponential`, `logarithms`.
+* Write test cases for above rules and fixing the bugs. Fixing bugs will take a major partof the time. 
+* Define missing functions as required in these rules. 
 
 #### Week 5 , 6 and 7
 
+* Load rules of `sine`, `tangent`, `secant`, `miscellaneous_trig`, `inverse_trig`. 
+* Write test cases for above rules and fixing the bugs. Fixing bugs will take a major partof the time. 
+* Define missing functions as required in these rules. 
 
 #### Week 8, 9 and 10
 
+* Load rules of `hyperbolic`, `inverse_hyperbolic`, `piecewise_linear`, `miscellaneous_integration`. 
+* Write test cases for above rules and fixing the bugs. Fixing bugs will take a major partof the time. 
+* Define missing functions as required in these rules. 
 
 #### Week 11 and 12
 
