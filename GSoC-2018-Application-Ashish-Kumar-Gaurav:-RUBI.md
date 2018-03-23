@@ -147,8 +147,10 @@ rule = ReplacementRule(pattern, replacement)
 rubi.add(rule)
 ```
 So defining proper functions as above, can remove the dependence of rules on lambda functions. Hence loading time will be much less than current state. While defining customConstraints using proper function it should be taken care that *the parameter names have to be the same as the the variable names in the expression*
-  
-Initially I am planning to work on RUBI 4.10.8 . Later updation can be done, which will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int // Downvalues`. These `DownValues` are parsed using the parsetools 
+
+For the above changes, parsetools needs to be updated. As it is very tough to change whole rules manually. We need to make a parsetools that can take care of any change in original rubi . With few coomands, we shall be able to generate new rules in matchpy format.
+
+Initially I am planning to work on RUBI 4.10.8 . Later it can be updated, that will not require much time. The rules of this version can be found [here](https://github.com/ashishkg0022/Rubi-Rules). I have saved the `DownValues` of the rules in different files [here](https://github.com/ashishkg0022/RUBI-DownValues). For getting these, first a rule is loaded and then we can get it by `Int // Downvalues`. These `DownValues` are parsed using the parsetools 
 
 ### 2. Identification and fixation errors and bugs
 
