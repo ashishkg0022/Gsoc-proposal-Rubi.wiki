@@ -164,16 +164,51 @@ gives
 ```
 RecursionError: maximum recursion depth exceeded
 ```
-* #### Recursion errors
+* #### Recursion errors due to errors in rules
+ 
 
-There are cases when a pattern matches to multiple rules. Mathematica has a way to sort the rules, but Matchpy some times results into recursion errors. 
+Some constraints are giving wrong results or are wrongly written, which result in wrong matching and no simplification which results in recursion errors
+ 
+For example, the above intgeral `rubi_integrate(x**4*Sqrt(a + b*x**2),x)` is reulting in recursion error because of a wrong constraint. It matches with rule 79 and does not result in simplification.
+currently rule(wrong) is as follows:
 
-Also some constraints are giving wrong results. 
+```python
+pattern79 = Pattern(Integral(x_**WC('m', S(1))*(a_ + x_**n_*WC('b', S(1)))**p_, x_), constraint_freeq_a, constraint_freeq_b, constraint_freeq_p, CustomConstraint(lambda n: PositiveIntegerQ(n)), CustomConstraint(lambda m: IntegerQ(m)), CustomConstraint(lambda k, a, p, n, b, m, x: Unequal(k, S(1))))
+    def With79(b, n, a, p, m, x):
+        k = GCD(m + S(1), n)
+        return Subst(Int(x**(S(-1) + (m + S(1))/k)*(a + b*x**(n/k))**p, x), x, x**k)/k
+    rule79 = ReplacementRule(pattern79, lambda b, n, a, p, m, x : With79(b, n, a, p, m, x))
+    rubi.add(rule79)
+```
 
-TODO -- How to correct it
+This is wrong. It can be seen from this same rule written in original RUBI (mathematica). 
 
-A function named `get_matching_rule_definition(expr, var)` has been defined in rubi, which returns the list or rules which match to `expr` . In cases of wrong results this function proves to be helpful. 
+```Mathematica
+Int[x_^m_.*(a_+b_.*x_^n_)^p_,x_Symbol] :=
+  With[{k=GCD[m+1,n]},
+  1/k*Subst[Int[x^((m+1)/k-1)*(a+b*x^(n/k))^p,x],x,x^k] /;
+ k!=1] /;
+FreeQ[{a,b,p},x] && PositiveIntegerQ[n] && IntegerQ[m]
+```
+As the condition `k != 1` is checked within the `With` block. This is missing in our current implementation .
 
+So the correct implementation will look like following.
+```python
+def With79(b, n, a, p, m, x):
+        k = GCD(m + S(1), n)
+        if Unequal(k, S(1)):
+            return Subst(Int(x**(S(-1) + (m + S(1))/k)*(a + b*x**(n/k))**p, x), x, x**k)/k
+        return False
+    pattern79 = Pattern(Integral(x_**WC('m', S(1))*(a_ + x_**n_*WC('b', S(1)))**p_, x_), constraint_freeq_a, constraint_freeq_b, constraint_freeq_p, CustomConstraint(lambda n: PositiveIntegerQ(n)), CustomConstraint(lambda m: IntegerQ(m)), CustomConstraint(With79))
+rule79 = ReplacementRule(pattern79, lambda b, n, a, p, m, x : With79(b, n, a, p, m, x))
+    rubi.add(rule79)
+``` 
+
+A function named `get_matching_rule_definition(expr, var)` has been defined in rubi, which returns the list or rules which match to `expr` . In cases of wrong results this function proves to be helpful. We can go to the rule and compare with Mathematica's output.
+
+* #### Order of matching in case of multiple rules
+
+There are cases when a pattern matches to multiple rules. Mathematica has a way to sort the rules. The `DownValues` returns the sorted rules. As we are parsing the `DownValues`, we already have the sorted rules. If we want matchpy to work in that order, we need to use multiple matchers and specify the order to matchpy. But order currently seems to have less effect. If needed , multiple matchers will be used. There is an ongoing discussion regarding this in matchpy's developers.
 
 ### 3. Utility Functions 
 
@@ -307,6 +342,8 @@ I think the set of tests for parsetools needs to be enhanced. Parsetools depends
 
 ## Timeline (tentative)
 
+My prior aim will be to get all rules get corrected. So in accordance with this here is my proposed timeline. It is not fixed, as it may change later on discussion with mentors.
+
 #### Community Bonding period (23rd April - 14th May) and Week 1
 
 * Regenerate rules with removal of repeated definition of Constraints
@@ -316,19 +353,19 @@ I think the set of tests for parsetools needs to be enhanced. Parsetools depends
 
 * Load rules of `integrand_simplification` , `trinomial_products`, `miscellaneous_algebraic`, `exponential`, `logarithms`.
 * Write test cases for above rules and fixing the bugs. Fixing bugs will take a major partof the time. 
-* Define missing functions as required in these rules. 
+* Define missing functions and improve the functions if needed as required in these rules.
 
 #### Week 5 , 6 and 7
 
 * Load rules of `sine`, `tangent`, `secant`, `miscellaneous_trig`, `inverse_trig`. 
 * Write test cases for above rules and fixing the bugs. Fixing bugs will take a major partof the time. 
-* Define missing functions as required in these rules. 
+* Define missing functions and improve the functions if needed as required in these rules.
 
 #### Week 8, 9 and 10
 
 * Load rules of `hyperbolic`, `inverse_hyperbolic`, `piecewise_linear`, `miscellaneous_integration`. 
 * Write test cases for above rules and fixing the bugs. Fixing bugs will take a major partof the time. 
-* Define missing functions as required in these rules. 
+* Define missing functions and improve the functions if needed as required in these rules.
 
 #### Week 11 and 12
 
@@ -372,3 +409,4 @@ Relevant Issues/ Discussions and References
 * Matchpy's issue [#27](https://github.com/HPAC/matchpy/issues/27)
 * [Mathematica's reference of rules and pattern](http://reference.wolfram.com/language/guide/RulesAndPatterns.html)
 * [#13243](https://github.com/sympy/sympy/issues/13243) Improvements to Rubi
+* Discussion in Matchpy's issue [#30](https://github.com/HPAC/matchpy/issues/30)
