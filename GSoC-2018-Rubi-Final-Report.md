@@ -20,7 +20,8 @@ In addition to these, I fixed few issues of parsetools. Also, I tried to make a 
 
 ## Coding Period
 
-Major part of coding period was testing intgerals and fixing exceptions. 
+Major part of coding period was testing intgerals and fixing exceptions. I palnned to test all test cases of rubi, but due to time constraints this could not be done. The test case of rubi is extremely huge. Also, I planned to update rubi to latest version, but couldn't. Updating isn't much a deal. Most important thing is code generation for now.
+
 Major works done in coding period includes:
 
 * rubi now keeps track of rules applied to an expression, thus solving recursion error problem
