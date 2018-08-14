@@ -45,6 +45,10 @@ In addition to these, there were various minor works.
 * [#14756](https://github.com/sympy/sympy/pull/14756)
 * [#14882](https://github.com/sympy/sympy/pull/14882)
 
+### Work in progress
+
+* [15081](https://github.com/sympy/sympy/pull/15081)
+
 ## Future Work
 
 * Code generation. This is probably the highest priority work for rubi. Currently I am still trying to get this working.
